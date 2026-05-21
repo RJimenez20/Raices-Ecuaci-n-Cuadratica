@@ -1,7 +1,7 @@
 public class RaicesEcuacionCuadratica {
     private static double a = 5.0;
     private static double b = 8.0;
-    private static double c = -2.0;
+    private static double c = -5.0;
 
     public static void main(String[] args){
         resolverEcuacion(a, b, c);
