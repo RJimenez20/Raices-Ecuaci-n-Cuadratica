@@ -4,22 +4,35 @@ public class RaicesEcuacionCuadratica {
     private static double c = -2.0;
 
     public static void main(String[] args){
-        double raizX1 = calcularRaizX1(aCoeficienteX2, bCoeficienteX, cTerminoIndependiente);
-        System.out.println(raizX1);
-        double raizX2 = calcularRaizX2(aCoeficienteX2, bCoeficienteX, cTerminoIndependiente);
-        System.out.println(raizX2);
-
+        resolverEcuacion(a, b, c);
     }
-
     public static double calcularDiscriminante(double a, double b, double c){
         return Math.pow(b,2) - (4*a*c);
     }
-    public static double calcularRaizX1(double aCoeficienteX2, double bCoeficienteX, double cTerminoIndependiente){
-        return (-(bCoeficienteX)+Math.sqrt((Math.pow(bCoeficienteX,2))-(4*aCoeficienteX2*cTerminoIndependiente)))/(2*aCoeficienteX2);
 
-    }
+    public static void resolverEcuacion(double a, double b, double c){
+        System.out.printf("Ecuación: %.1fx² + %.1fx + %.1f = 0%n", a, b, c);
 
-    public static double calcularRaizX2(double aCoeficienteX2, double bCoeficienteX, double cTerminoIndependiente){
-        return (-(bCoeficienteX)-Math.sqrt((Math.pow(bCoeficienteX,2))-(4*aCoeficienteX2*cTerminoIndependiente)))/(2*aCoeficienteX2);
+        if (a == 0) {
+            System.out.println("No es una ecuación cuadrática (a no puede ser 0).");
+            return;
+        }
+        double discriminante = calcularDiscriminante(a, b, c);
+        System.out.printf("Discriminante: %.2f%n", discriminante);
+        if (discriminante > 0) {
+            double x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+            double x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+            System.out.printf("Dos raíces reales:%n  x1 = %.4f%n  x2 = %.4f%n", x1, x2);
+
+        } else if (discriminante == 0) {
+            double x = -b / (2 * a);
+            System.out.printf("Una raíz real doble:%n  x = %.4f%n", x);
+
+        }else {
+            double parteReal      =  -b / (2 * a);
+            double parteImaginaria = Math.sqrt(-discriminante) / (2 * a);
+            System.out.printf("Raíces complejas:%n  x1 = %.4f + %.4fi%n  x2 = %.4f - %.4fi%n",
+                    parteReal, parteImaginaria, parteReal, parteImaginaria);
+        }
     }
 }
