@@ -1,4 +1,5 @@
 public class RaicesEcuacionCuadratica {
+    //agregando variables
     private static double a = 5.0;
     private static double b = 8.0;
     private static double c = -5.0;
