@@ -6,6 +6,7 @@ public class RaicesEcuacionCuadratica {
 
     public static void main(String[] args){
         resolverEcuacion(a, b, c);
+        //Se separado las responsabilidade en métodos separados
     }
     public static double calcularDiscriminante(double a, double b, double c){
         return Math.pow(b,2) - (4*a*c);
